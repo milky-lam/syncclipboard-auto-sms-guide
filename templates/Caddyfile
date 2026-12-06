@@ -1,0 +1,7 @@
+# 将下面的域名替换为你自己的域名，或使用免费的 sslip.io（例如 clip.1-2-3-4.sslip.io）
+https://clip.your-domain.com:8443 {
+    encode gzip
+    reverse_proxy syncclipboard-server:5033 {
+        header_up X-Real-IP {remote_host}
+    }
+}
